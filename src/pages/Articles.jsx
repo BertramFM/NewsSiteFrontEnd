@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import '../App.css'
 import ArticleList from '../components/ArticleList/ArticleList'
 import TopicFilter from '../components/TopicFilter/TopicFilter'
+const API_URL = import.meta.env.VITE_API_BASE_URL_PROD;
 
 function Articles(){
   const [selectedTopic, setSelectedTopic] = useState('all');
@@ -9,7 +10,7 @@ function Articles(){
   const [topics, setTopics] = useState([])
 
   const fetchArticles = () => {
-    fetch('http://localhost:7070/api/articles')
+    fetch(`${API_URL}/articles`)
     .then(response => {
       if (!response.ok) { throw new Error(`Server responded with ${response.status}`)} 
       return response.json()
@@ -20,7 +21,7 @@ function Articles(){
     .catch(error => console.error('Error fetching articles:', error))
   }
   const fetchTopics = () => {
-    fetch('http://localhost:7070/api/topics')
+    fetch(`${API_URL}/articles`)
     .then(response => {
       if (!response.ok) { throw new Error(`Server responded with ${response.status}`)} 
       return response.json()
