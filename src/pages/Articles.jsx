@@ -21,7 +21,7 @@ function Articles(){
     .catch(error => console.error('Error fetching articles:', error))
   }
   const fetchTopics = () => {
-    fetch(`${API_URL}/articles`)
+    fetch(`${API_URL}/topics`)
     .then(response => {
       if (!response.ok) { throw new Error(`Server responded with ${response.status}`)} 
       return response.json()
