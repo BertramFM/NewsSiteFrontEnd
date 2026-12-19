@@ -1,8 +1,9 @@
 import ArticleCard from "../ArticleCard/ArticleCard";
+import styles from './ArticleList.module.css'
 
 function ArticleList({articles}){
   return (
-    <div className="article-list">
+    <div className={styles.grid}>
       {articles.map((article) => (
             <ArticleCard key={article.id}
             title={article.title}

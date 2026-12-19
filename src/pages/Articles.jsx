@@ -1,42 +1,34 @@
 import { useState, useEffect } from 'react'
-import '../App.css'
 import ArticleList from '../components/ArticleList/ArticleList'
 import TopicFilter from '../components/TopicFilter/TopicFilter'
-const API_URL = import.meta.env.VITE_API_BASE_URL;
+import styles from './Articles.module.css'
+import { getAllArticles, getAllTopics } from '../services/apiFetching'
 
 function Articles(){
   const [selectedTopic, setSelectedTopic] = useState('all');
   const [articles, setArticles] = useState([])
   const [topics, setTopics] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  const fetchArticles = () => {
-    fetch(`${API_URL}/articles`)
-    .then(response => {
-      if (!response.ok) { throw new Error(`Server responded with ${response.status}`)} 
-      return response.json()
-      })
+  useEffect(() => {
+    getAllArticles()
     .then(data => {
       if (Array.isArray(data)) { setArticles(data) }
     })
-    .catch(error => console.error('Error fetching articles: ', error))
-  }
-  const fetchTopics = () => {
-    fetch(`${API_URL}/topics`)
-    .then(response => {
-      if (!response.ok) { throw new Error(`Server responded with ${response.status}`)} 
-      return response.json()
-      })
+    .catch(error => {
+      console.error('Error fetching articles: ', error)
+      setError('Kunne ikke hente artikler. Prøv igen senere.')
+    })
+    .finally(() => setIsLoading(false))
+
+    getAllTopics()
     .then(data => {
       if (Array.isArray(data)) { setTopics(data) }
     })
     .catch(error => console.error('Error fetching topics:', error))
-  }
-
-  useEffect(() => {
-    fetchArticles()
-    fetchTopics()
   }, [])
-  
+
   const visibleArticles = selectedTopic === 'all'
     ? articles
     : articles.filter(article => article.topicName === selectedTopic);
@@ -44,8 +36,13 @@ function Articles(){
   
   return (
     <div>
-      <h1>News Aggregator+</h1>
+      <h1>Artikler</h1>
       <TopicFilter selectedTopic={selectedTopic} onSelectTopic={setSelectedTopic} topics={topics}/>
+      {isLoading && <p role="status" className={styles.message}>Henter artikler…</p>}
+      {error && <p role="alert" className={`${styles.message} ${styles.error}`}>{error}</p>}
+      {!isLoading && !error && visibleArticles.length === 0 && (
+        <p className={styles.message}>Der er ingen artikler i dette emne endnu.</p>
+      )}
       <ArticleList articles={visibleArticles}/>
     </div>
   )

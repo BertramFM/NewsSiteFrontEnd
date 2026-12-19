@@ -8,9 +8,9 @@ function Home() {
 
       <p>What would you like to do?</p>
 
-      <Link to="/articles">Browse articles</Link>
+      <Link to="/articles">Kig artikler igennem</Link>
       <br />
-      <Link to="/about">About us</Link>
+      <Link to="/about">Om os</Link>
     </section>
   ) 
 }

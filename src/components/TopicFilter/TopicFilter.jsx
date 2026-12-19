@@ -1,15 +1,18 @@
+import styles from './TopicFilter.module.css'
 
 function TopicFilter({selectedTopic, onSelectTopic, topics}){
   const topicNames = ['all', ...new Set(topics.map(topic => topic.topicName))]
 
   return(
-    <div>
+    <div className={styles.filter}>
       {topicNames.map(topic => (
-        <button 
+        <button
         key={topic}
+        type="button"
         onClick={() => onSelectTopic(topic)}
-        disabled={topic === selectedTopic}
-        > {topic.charAt(0).toUpperCase() + topic.slice(1)} </button>
+        aria-pressed={topic === selectedTopic}
+        className={topic === selectedTopic ? `${styles.chip} ${styles.active}` : styles.chip}
+        >{topic === 'all' ? 'Alle' : topic.charAt(0).toUpperCase() + topic.slice(1)}</button>
       ))}
     </div>
  )
