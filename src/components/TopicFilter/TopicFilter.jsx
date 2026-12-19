@@ -1,6 +1,6 @@
 
 function TopicFilter({selectedTopic, onSelectTopic, topics}){
-  const topicNames = ['all', ...topics.map(topic => topic.topicName)]
+  const topicNames = ['all', ...new Set(topics.map(topic => topic.topicName))]
 
   return(
     <div>

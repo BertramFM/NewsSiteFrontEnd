@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import '../App.css'
 import ArticleList from '../components/ArticleList/ArticleList'
 import TopicFilter from '../components/TopicFilter/TopicFilter'
-const API_URL = import.meta.env.VITE_API_BASE_URL_PROD;
+const API_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Articles(){
   const [selectedTopic, setSelectedTopic] = useState('all');
@@ -18,7 +18,7 @@ function Articles(){
     .then(data => {
       if (Array.isArray(data)) { setArticles(data) }
     })
-    .catch(error => console.error('Error fetching articles:', error))
+    .catch(error => console.error('Error fetching articles: ', error))
   }
   const fetchTopics = () => {
     fetch(`${API_URL}/topics`)
@@ -38,8 +38,8 @@ function Articles(){
   }, [])
   
   const visibleArticles = selectedTopic === 'all'
-  ? articles
-  : articles.filter(article => article.topicName === selectedTopic);
+    ? articles
+    : articles.filter(article => article.topicName === selectedTopic);
   
   
   return (
