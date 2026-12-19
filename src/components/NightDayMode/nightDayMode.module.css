@@ -1,0 +1,32 @@
+.toggle{
+  height: 100px;
+  width: 200px;
+  border-radius: 50px;
+  margin: auto;
+  background-image:  linear-gradient(aqua, skyblue);
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle.night{
+  background-image:  linear-gradient(midnightblue, rebeccapurple);
+}
+
+.notch {
+  height: 90px;
+  width: 90px;
+  border-radius: 50%;
+  background: yellow;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  box-shadow: 0 0 5px yellow;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.night > .notch {
+  background: whitesmoke;
+  box-shadow: 0 0 5px whitesmoke;
+  transform: translate(100px, 0);
+}
