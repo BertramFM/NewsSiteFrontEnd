@@ -1,29 +1,38 @@
 import { useState } from "react"
-import { useOutletContext } from "react-router";
+import { Link, useOutletContext } from "react-router";
+import styles from './AuthForm.module.css'
 
 const initial_credentials = { email: "", password: "" };
 
 function LogIn() {
-  const {login, error} = useOutletContext();
+  const {login} = useOutletContext();
+  const [error, setError] = useState(null);
   const [loginCredentials, setLoginCredentials] = useState(initial_credentials);
 
   const performLogin = (evt) => {
     evt.preventDefault();
-    login(loginCredentials.email, loginCredentials.password);
+    setError(null);
+    login(loginCredentials.email, loginCredentials.password)
+      .catch(err => setError(err.message));
   }
   const onChange = (evt) => {
     setLoginCredentials({ ...loginCredentials,[evt.target.id]: evt.target.value })
   }
 
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={performLogin}>
-        <input type="email" placeholder="E-Mail" id="email" onChange={onChange} value={loginCredentials.email} required/>
-        <input type="password" placeholder="Password" id="password" onChange={onChange} value={loginCredentials.password} required/>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit">Login</button>
+    <div className={styles.page}>
+      <h1>Log ind</h1>
+      <form onSubmit={performLogin} className={styles.form}>
+        <label htmlFor="email" className={styles.label}>Email</label>
+        <input type="email" id="email" autoComplete="email" onChange={onChange} value={loginCredentials.email} className={styles.input} required/>
+
+        <label htmlFor="password" className={styles.label}>Password</label>
+        <input type="password" id="password" autoComplete="current-password" onChange={onChange} value={loginCredentials.password} className={styles.input} required/>
+
+        {error && <p role="alert" className={styles.error}>{error}</p>}
+        <button type="submit" className={styles.button}>Log ind</button>
       </form>
+      <p className={styles.switchText}>Har du ingen konto? <Link to="/register">Opret en</Link></p>
     </div>
   )
 }

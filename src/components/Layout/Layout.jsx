@@ -6,7 +6,6 @@ import Toggle from '../NightDayMode/NightDayMode';
   
 function Layout (){
   const [loggedIn, setLoggedIn] = useState(facade.loggedIn)
-  const [error, setError] = useState(null)
   const handleClick = () => { setToggled((s) => !s)}
   const navigate = useNavigate()
 
@@ -26,25 +25,39 @@ function Layout (){
 
 
   const login = (email, pass) => {
-    setError(null)
-    facade.login(email, pass)
+    return facade.login(email, pass)
     .then(() => {
       setLoggedIn(true)
       navigate("/")
     })
     .catch(error => {
       if (error.status === 401 || error.status === 403) {
-        setError("Forkert Email eller password")
-      } else {
-        setError("Kunne ikke få forbindelse til server")
+        throw new Error("Forkert Email eller password")
       }
+      throw new Error("Kunne ikke få forbindelse til server")
+    })
+  }
+
+  const register = (email, userName, pass) => {
+    return facade.register(email, userName, pass)
+    .then(() => {
+      setLoggedIn(true)
+      navigate("/")
+    })
+    .catch(error => {
+      if (error.status === 409) {
+        throw new Error(error.message)
+      }
+      if (error.status === 400 && error.message && error.message !== "Invalid request body") {
+        throw new Error(error.message)
+      }
+      throw new Error("Noget gik galt. Prøv igen senere.")
     })
   }
 
   const logout = () => {
     facade.logout()
     setLoggedIn(false)
-    setError(null)
     navigate("/")
    }
 
@@ -70,12 +83,15 @@ function Layout (){
               <button onClick={logout} className={styles.logoutButton}>Log ud</button>
             </>
           ) : (
-            <NavLink to="/login" className={navLinkClass}>Login</NavLink>
+            <>
+              <NavLink to="/login" className={navLinkClass}>Login</NavLink>
+              <NavLink to="/register" className={navLinkClass}>Registrer</NavLink>
+            </>
           )}
         </nav>
       </header>
       <main>
-        <Outlet context={{loggedIn, login, error}}/>
+        <Outlet context={{loggedIn, login, register}}/>
       </main>
       <footer className={styles.footer}>
         <small>Nyheder fra The Guardian</small>

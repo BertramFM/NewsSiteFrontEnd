@@ -4,15 +4,24 @@ const REGISTER_ENDPOINT = "/auth/register"
 const TOKEN_KEY = "jwtToken"
 
 function handleHttpErrors(res) {
-if (!res.ok) {
-  return Promise.reject({ status: res.status, fullError: res.json() })
-}
-return res.json()
+  if (!res.ok) {
+    return res.json()
+      .catch(() => ({}))
+      .then(body => Promise.reject({ status: res.status, message: body.message }))
+  }
+  return res.json()
 }
 
 const login = (email, password) => {
   const options = makeOptions("POST", false, { email, password });
   return fetch(BASE_URL + LOGIN_ENDPOINT, options)
+  .then(handleHttpErrors)
+  .then(res => { setToken(res.token) });
+}
+
+const register = (email, userName, password) => {
+  const options = makeOptions("POST", false, { email, userName, password });
+  return fetch(BASE_URL + REGISTER_ENDPOINT, options)
   .then(handleHttpErrors)
   .then(res => { setToken(res.token) });
 }
@@ -63,6 +72,7 @@ const facade = {
     loggedIn,
     logout,
     login,
+    register,
     fetchData
 }
 
