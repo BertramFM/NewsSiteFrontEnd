@@ -1,18 +1,23 @@
-import './ArticleCard.css'
+import styles from './ArticleCard.module.css'
 
 function ArticleCard({title, snippet, topicName, publishedAt}){
-  const formatDate = new Date(publishedAt + "Z").toLocaleDateString("da-DK", {
+  const publishedDate = new Date(publishedAt + "Z")
+  const formatDate = publishedDate.toLocaleDateString("da-DK", {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   })
-  const time = publishedAt.split("T")[1].slice(0,5);
+  const time = publishedDate.toLocaleTimeString("da-DK", {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 
   return (
-    <article className='article-card'>
-      <h2>{title}</h2>
-      <p>{snippet}</p>
-      <small>{topicName} | {formatDate} {time}</small>
+    <article className={styles.card}>
+      <span className={styles.topic}>{topicName}</span>
+      <h2 className={styles.title}>{title}</h2>
+      <p className={styles.snippet}>{snippet}</p>
+      <small className={styles.meta}>{formatDate} kl. {time}</small>
     </article>
   );
 }

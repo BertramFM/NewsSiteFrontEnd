@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import {Outlet, Link, useNavigate} from 'react-router'
+import {Outlet, Link, NavLink, useNavigate} from 'react-router'
+import styles from './Layout.module.css'
 import facade from '../../services/apiFacade';
 import Toggle from '../NightDayMode/NightDayMode';
   
@@ -47,39 +48,37 @@ function Layout (){
     navigate("/")
    }
 
+  const navLinkClass = ({ isActive }) =>
+    isActive ? `${styles.link} ${styles.active}` : styles.link
+
   return (
     <>
-      <header>
-        <div>
-          <div>brug til logo</div>
+      <header className={styles.header}>
+        <div className={styles.topRow}>
+          <Link to="/" className={styles.logo}>News Aggregator+</Link>
+          <Toggle toggled={toggled} onClick={handleClick} />
         </div>
 
-        <Toggle toggled={toggled} onClick={handleClick} />
-
-        <nav>
-          <h1>Hej</h1>
-          <Link to="/">Hjem</Link>
-          <Link to="/articles">Artikler</Link>
-          <br />
-          <Link to="/about">Om Os</Link>
+        <nav className={styles.nav}>
+          <NavLink to="/" end className={navLinkClass}>Hjem</NavLink>
+          <NavLink to="/articles" className={navLinkClass}>Artikler</NavLink>
+          <NavLink to="/about" className={navLinkClass}>Om os</NavLink>
 
           {loggedIn ? (
             <>
-              <Link to="/topicDigests">Emne resuméer</Link>
-              <button onClick={logout}>Log ud</button>
+              <NavLink to="/topicDigests" className={navLinkClass}>Emne resuméer</NavLink>
+              <button onClick={logout} className={styles.logoutButton}>Log ud</button>
             </>
           ) : (
-            <Link to="/login">Login</Link>
+            <NavLink to="/login" className={navLinkClass}>Login</NavLink>
           )}
-
-          <Link to="/login">Login</Link>
-          <p>-----------</p>
         </nav>
       </header>
       <main>
         <Outlet context={{loggedIn, login, error}}/>
       </main>
-      <footer>
+      <footer className={styles.footer}>
+        <small>Nyheder fra The Guardian</small>
       </footer>
     </>
   );

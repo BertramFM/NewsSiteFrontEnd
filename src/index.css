@@ -19,7 +19,6 @@
   background: var(--bg);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 :root[data-theme="dark"] {
