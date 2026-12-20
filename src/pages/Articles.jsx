@@ -6,10 +6,10 @@ import { getAllArticles, getAllTopics } from '../services/apiFetching'
 
 function Articles(){
   const [selectedTopic, setSelectedTopic] = useState('all');
-  const [articles, setArticles] = useState([])
-  const [topics, setTopics] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [articles, setArticles] = useState([]);
+  const [topics, setTopics] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     getAllArticles()
@@ -27,6 +27,7 @@ function Articles(){
       if (Array.isArray(data)) { setTopics(data) }
     })
     .catch(error => console.error('Error fetching topics:', error))
+    
   }, [])
 
   const visibleArticles = selectedTopic === 'all'
