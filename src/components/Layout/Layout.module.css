@@ -42,7 +42,7 @@
 .logoutButton {
   padding: 6px 12px;
   font-size: 0.9375rem;
-  color: var(--text-muted);
+  color: var(--text);
   border-radius: 999px;
 }
 
