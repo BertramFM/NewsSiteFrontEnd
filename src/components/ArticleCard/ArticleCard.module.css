@@ -14,6 +14,20 @@
   border-color: var(--accent);
 }
 
+.link,
+.link:hover {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
 .topic {
   align-self: flex-start;
   margin-bottom: 8px;
@@ -21,17 +35,18 @@
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: capitalize;
-  color: var(--accent);
+  color: var(--text);
   background: var(--accent-soft);
   border-radius: 999px;
 }
 
 .title {
   font-size: 1.125rem;
+  color: var(--accent);
 }
 
 .snippet {
-  color: var(--text-muted);
+  color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

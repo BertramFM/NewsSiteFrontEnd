@@ -6,6 +6,7 @@ function ArticleList({articles}){
     <div className={styles.grid}>
       {articles.map((article) => (
             <ArticleCard key={article.id}
+            id={article.id}
             title={article.title}
             snippet={article.snippet}
             topicName={article.topicName}
