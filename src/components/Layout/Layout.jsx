@@ -8,6 +8,7 @@ function Layout (){
   const [loggedIn, setLoggedIn] = useState(facade.loggedIn)
   const handleClick = () => { setToggled((s) => !s)}
   const navigate = useNavigate()
+  const isLoggedIn = loggedIn && facade.loggedIn()
 
   const getInitialTheme = () => {
     const saved = localStorage.getItem('theme');
@@ -77,9 +78,10 @@ function Layout (){
           <NavLink to="/articles" className={navLinkClass}>Artikler</NavLink>
           <NavLink to="/about" className={navLinkClass}>Om os</NavLink>
 
-          {loggedIn ? (
+          {isLoggedIn ? (
             <>
-              <NavLink to="/topicDigests" className={navLinkClass}>Emne resuméer</NavLink>
+              <NavLink to="/digests" className={navLinkClass}>Emne resuméer</NavLink>
+              <NavLink to="/subscriptions" className={navLinkClass}>Abonnementer</NavLink>
               <button onClick={logout} className={styles.logoutButton}>Log ud</button>
             </>
           ) : (
@@ -91,7 +93,7 @@ function Layout (){
         </nav>
       </header>
       <main>
-        <Outlet context={{loggedIn, login, register}}/>
+        <Outlet context={{loggedIn: isLoggedIn, login, register}}/>
       </main>
       <footer className={styles.footer}>
         <small>Nyheder fra The Guardian</small>

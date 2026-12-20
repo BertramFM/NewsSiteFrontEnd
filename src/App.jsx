@@ -6,7 +6,9 @@ import Articles from './pages/Articles'
 import About from './pages/About'
 import LogIn from './pages/Login'
 import Register from './pages/Register'
-import TopicDigests from './pages/TopicDigests'
+import Digests from './pages/Digests'
+import Subscriptions from './pages/Subscriptions'
+import RequireAuth from './components/RequireAuth/RequireAuth'
 
 
 
@@ -18,10 +20,15 @@ function App() {
           <Route path="/" element={<Home />}/> 
           <Route path="/articles" element={<Articles />} /> 
           <Route path="/articles/:id" element={<Articles />}/>
-          <Route path="/topicDigests" element={<TopicDigests />}/> 
           <Route path="/about" element={<About />}/> 
           <Route path="/login" element={<LogIn />}/>  
           <Route path="/register" element={<Register />}/>
+          
+          <Route element={<RequireAuth />}>
+            <Route path="/digests" element={<Digests />}/>
+            <Route path="/subscriptions" element={<Subscriptions />}/>
+          </Route>
+          
         </Route>
       </Routes>
     </BrowserRouter>
