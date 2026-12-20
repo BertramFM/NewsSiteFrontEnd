@@ -4,6 +4,7 @@ const REGISTER_ENDPOINT = "/auth/register"
 const TOKEN_KEY = "jwtToken"
 const SUBSCRIPTIONS_ENDPOINT = "/subscriptions"
 const DIGESTS_ENDPOINT = "/digests"
+const ARTICLES_ENDPOINT = "/articles"
 
 function handleHttpErrors(res) {
   if (res.status === 401) { logout() }
@@ -47,6 +48,11 @@ const unsubscribe = (topicName) => {
 const getMyDigests = () => {
   const options = makeOptions("GET", true);
   return fetch(BASE_URL + DIGESTS_ENDPOINT, options).then(handleHttpErrors);
+};
+
+const getArticle = (id) => {
+  const options = makeOptions("GET", true);
+  return fetch(BASE_URL + ARTICLES_ENDPOINT + "/" + id, options).then(handleHttpErrors);
 };
 
 function setToken(token){
@@ -109,7 +115,8 @@ const facade = {
     getMySubscriptions,
     subscribe,
     unsubscribe,
-    getMyDigests
+    getMyDigests,
+    getArticle
 }
 
 export default facade;
