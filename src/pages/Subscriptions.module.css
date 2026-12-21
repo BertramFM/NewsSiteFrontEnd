@@ -4,13 +4,6 @@
   color: var(--text-muted);
 }
 
-.error {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: var(--radius);
-}
-
 .page {
   width: 100%;
   max-width: 600px;
@@ -88,16 +81,6 @@
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.formError {
-  margin-bottom: 16px;
-  padding: 10px 12px;
-  font-size: 0.875rem;
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 8px;
 }
 
 .button {

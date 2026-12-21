@@ -10,13 +10,6 @@
   color: var(--text-muted);
 }
 
-.error {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: var(--radius);
-}
-
 .back {
   display: inline-block;
   margin-bottom: 16px;

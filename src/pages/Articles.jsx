@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ArticleList from '../components/ArticleList/ArticleList'
 import TopicFilter from '../components/TopicFilter/TopicFilter'
 import styles from './Articles.module.css'
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage'
 import { getAllArticles, getAllTopics } from '../services/apiFetching'
 
 function Articles(){
@@ -40,7 +41,7 @@ function Articles(){
       <h1>Artikler</h1>
       <TopicFilter selectedTopic={selectedTopic} onSelectTopic={setSelectedTopic} topics={topics}/>
       {isLoading && <p role="status" className={styles.message}>Henter artikler…</p>}
-      {error && <p role="alert" className={`${styles.message} ${styles.error}`}>{error}</p>}
+      <ErrorMessage message={error} />
       {!isLoading && !error && visibleArticles.length === 0 && (
         <p className={styles.message}>Der er ingen artikler i dette emne endnu.</p>
       )}

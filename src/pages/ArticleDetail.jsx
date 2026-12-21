@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import facade from "../services/apiFacade";
 import styles from "./ArticleDetail.module.css"
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage'
 
 
 function ArticleDetail() {
@@ -32,7 +33,7 @@ function ArticleDetail() {
   if (error) {
     return (
       <div className={styles.page}>
-        <p role="alert" className={`${styles.message} ${styles.error}`}>{error}</p>
+        <ErrorMessage message={error} />
         <Link to="/articles" className={styles.back}>← Tilbage til artikler</Link>
       </div>
     )

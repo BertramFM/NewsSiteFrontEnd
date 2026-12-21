@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link, useOutletContext } from "react-router";
 import styles from './AuthForm.module.css'
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage'
 
 const initial_registration = { userName: "", email: "", password: "" };
 
@@ -32,7 +33,7 @@ function Register() {
         <label htmlFor="password" className={styles.label}>Password</label>
         <input type="password" id="password" autoComplete="new-password" onChange={onChange} value={registration.password} className={styles.input} required/>
 
-        {error && <p role="alert" className={styles.error}>{error}</p>}
+        <ErrorMessage message={error} compact />
         <button type="submit" className={styles.button}>Opret konto</button>
       </form>
       <p className={styles.switchText}>Har du allerede en konto? <Link to="/login">Log ind</Link></p>

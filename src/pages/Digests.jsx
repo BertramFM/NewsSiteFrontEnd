@@ -4,6 +4,7 @@ import facade from "../services/apiFacade"
 import DigestCard from "../components/DigestCard/DigestCard"
 import TopicFilter from "../components/TopicFilter/TopicFilter"
 import styles from "./Digests.module.css"
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage'
 
 function TopicDigests(){
   const [digests, setDigest] = useState([]);
@@ -38,7 +39,7 @@ function TopicDigests(){
       )}
 
       {isLoading && <p role="status" className={styles.message}>Henter resuméer…</p>}
-      {error && <p role="alert" className={`${styles.message} ${styles.error}`}>{error}</p>}
+      <ErrorMessage message={error} />
       {!isLoading && !error && digests.length === 0 && (
         <p className={styles.message}>Du har ingen resuméer endnu. De bliver lavet løbende for de emner, du abonnerer på.</p>
       )}

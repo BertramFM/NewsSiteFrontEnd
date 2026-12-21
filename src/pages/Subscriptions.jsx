@@ -3,6 +3,7 @@ import { getAllTopics } from '../services/apiFetching'
 import { useNavigate } from 'react-router';
 import facade from '../services/apiFacade'
 import styles from './Subscriptions.module.css'
+import ErrorMessage from '../components/ErrorMessage/ErrorMessage'
 
 const FREQUENCY_LABELS = { DAILY: "Daglig", WEEKLY: "Ugentlig" };
 
@@ -61,9 +62,9 @@ function Subscriptions () {
     .then(() => {
       setSubscriptions(prev => prev.filter(subscription => subscription.topicName !== topicName));
     })
-    .catch(err => {
+    .catch(error => {
       if (error.status === 401) { navigate("/login"); return}
-      setError(err.message || "Noget gik galt. Prøv igen senere.")
+      setError(error.message || "Noget gik galt. Prøv igen senere.")
     });
   }
 
@@ -91,7 +92,7 @@ function Subscriptions () {
             <option value="WEEKLY">Ugentlig</option>
           </select>
 
-          {formError && <p role="alert" className={styles.formError}>{formError}</p>}
+          <ErrorMessage message={formError} compact />
           <button type="submit" className={styles.button}>Abonnér</button>
         </form>
       </section>
@@ -103,7 +104,7 @@ function Subscriptions () {
         )}
 
         {isLoading && <p role="status" className={styles.message}>Henter abonnementer…</p>}
-        {error && <p role="alert" className={`${styles.message} ${styles.error}`}>{error}</p>}
+        <ErrorMessage message={error} />
 
         <ul className={styles.list}>
           {subscriptions.map(subscription => (
