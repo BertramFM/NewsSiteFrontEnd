@@ -1,16 +1,42 @@
-# React + Vite
+# NewsAggregator+ Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React frontend project for my NewsAggregator backend project, which collects news articles and makes it quicker to get an overview of articles of a certain topic for a specific period of time.
 
-Currently, two official plugins are available:
+**Deployed:** https://newssite.codeshow.dk
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Backend repo:** https://github.com/BertramFM/NewsAggregator (API deployed at https://news.codeshow.dk, CORS-restricted to the frontend)
 
-## React Compiler
+## What the project does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. New articles are fetched regularly from The Guardian and stored.
+2. Each article gets a short English summary and a sentiment score from -1 (negative) to 1 (positive).
+3. For each topic, a shared summary is made for a day or a week.
+4. Users subscribe to the topics and frequency they want to follow and read the summaries on the digests page.
 
-## Expanding the ESLint configuration
+Good to know:
+- Summaries and sentiment are made by an AI (Google Gemini) and can contain errors.
+- No user data is ever sent to the AI, only the text of the articles.
+- Articles can be read without logging in. Full text, subscriptions and digests require an account.
+- Users only see summaries made after they started subscribing.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Pages
+
+| Route | Access | Description |
+| --- | --- | --- |
+| `/` | ANYONE | Start page |
+| `/articles` | ANYONE | All articles with topic filter |
+| `/login`, `/register` | ANYONE | Login and sign-up |
+| `/about` | ANYONE | About the project |
+| `/articles/:id` | USER | Full article with AI summary and sentiment |
+| `/digests` | USER | The user's digests with topic filter |
+| `/subscriptions` | USER | Subscribe to and unsubscribe from topics |
+
+If you try to open a protected route without being logged in, you are redirected to `/login`.
+
+## Tech
+
+React, React Router, Vite and CSS Modules. Login uses a JWT stored in `localStorage`.
+
+## Deployment
+
+A push to `main` triggers GitHub Actions, which builds the project and syncs `dist/` to the droplet with rsync. Caddy serves the files over HTTPS.
